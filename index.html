@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>cute lil game</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="window-buttons">
+        <div class="window-btn" id="shrink-btn"></div>
+        <div class="window-btn" id="close-btn"></div>
+        </div>
+        <div class="game-window">
+            <img src="background.png" class="background" alt="game background" />
+        <div class="heart-buttons">
+            <button class="rock-button" onclick="play('Rock')">Rock</button>
+            <button class="paper-button" onclick="play('Paper')">Paper</button>
+            <button class="scissors-button" onclick="play('Scissors')">Scissors</button>
+             <div class="popup" id="popup">
+                <img src="popup.png" class="popup-bg" alt="popup background">
+                <div class="popup-message" id="popup-message"></div>
+                <button class="popup-ok" id="popup-ok">
+                    <img src="okbtn.png" alt="ok">
+                </button>
+            </div>
+        </div>
+        </div>
+
+        <script>
+            function play(playerChoice) {
+                const choices = ['Rock', 'Paper', 'Scissors'];
+                const botChoice = choices[Math.floor(Math.random() * 3)];
+                const result = getResult(playerChoice, botChoice);
+
+                const popupMessage = document.getElementById('popup-message');
+                popupMessage.textContent = `You picked ${playerChoice}. I picked ${botChoice}. ${result}`;
+            
+                const popup = document.getElementById('popup');
+                popup.style.display = 'flex';
+            }
+
+            function getResult(player, bot) {
+                if (player === bot) return "tie!";
+                if(
+                    (player === 'Rock' && bot === 'Scissors') ||
+                    (player === 'Paper' && bot === 'Rock') ||
+                    (player === 'Scissors' && bot === 'Paper')
+                ) {
+                    return "dammit!";
+                } else {
+                    return "yay!";
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                document.getElementById('popup-ok').addEventListener('click', () => {
+                    document.getElementById('popup').style.display = 'none';
+                });
+            });
+        </script> 
+    </body>
+</html>
